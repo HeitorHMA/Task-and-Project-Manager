@@ -10,3 +10,14 @@ export const pool = new Pool({
   password: process.env.DB_PASSWORD,
   port: Number(process.env.DB_PORT) || 5432,
 });
+
+async function testConnection() {
+  try {
+    const result = await pool.query("SELECT NOW()");
+    console.log("Connected");
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+testConnection();
