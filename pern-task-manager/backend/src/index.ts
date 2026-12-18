@@ -2,4 +2,8 @@ import express from "express";
 import dotenv from "dotenv";
 
 const app = express();
-const PORT = process.env.PORT;
+const PORT = Number(process.env.PORT) || 3000;
+
+app.listen(PORT, () => {
+  console.log("server is on");
+});
